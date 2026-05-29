@@ -9,15 +9,15 @@ def menu_clientes():
         print("2. Listar clientes")
         print("3. Buscar cliente")
         print("4. Volver")
-        op = input("Opción: ")
+        opcion = input("Opción: ")
 
-        if op == "1":
+        if opcion == "1":
             crear_cliente()
-        elif op == "2":
+        elif opcion == "2":
             listar_clientes()
-        elif op == "3":
+        elif opcion == "3":
             buscar_cliente()
-        elif op == "4":
+        elif opcion == "4":
             terminar = True
         else:
             print("No existe esa opción")
@@ -44,17 +44,17 @@ def listar_clientes():
     else:
         i = 0
         while i < len(clientes):
-            c = clientes[i]
-            print(str(i + 1) + ". " + c["nombre"] + " - " + c["telefono"] + " - " + c["email"])
+            cliente = clientes[i]
+            print(str(i + 1) + ". " + cliente["nombre"] + " - " + cliente["telefono"] + " - " + cliente["email"])
             i = i + 1
 
 
 def buscar_cliente():
     texto = input("Texto a buscar: ")
     encontrado = False
-    for c in clientes:
+    for cliente in clientes:
         if texto.lower() in c["nombre"].lower() or texto in c["telefono"] or texto.lower() in c["email"].lower():
-            print(c["nombre"] + " - " + c["telefono"] + " - " + c["email"])
+            print(cliente["nombre"] + " - " + cliente["telefono"] + " - " + cliente["email"])
             encontrado = True
     if encontrado == False:
         print("No se encontraron clientes")

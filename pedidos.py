@@ -90,3 +90,44 @@ def ver_pedidos():
     if len(pedidos) == 0:
         print("No hay pedidos")
     else:
+        pos = 0
+        for p in pedidos:
+            total = 0
+            for l in p["lineas"]:
+                total = total + l["cantidad"] * l["precio"]
+            
+            descuento = calcular_descuento(total)
+            total = total - descuento
+            
+            print(str(pos + 1) + ". Cliente: " + p["cliente"]["nombre"] + " - Total: " + str(total))
+            pos = pos + 1
+
+def calcular_total_desde_menu():
+    if len(pedidos) == 0:
+        print("No hay pedidos")
+        return
+
+    n = pedir_numero("Número de pedido: ")
+    if n < 1 or n > len(pedidos):
+        print("Pedido no válido")
+        return
+
+    p = pedidos[n - 1]
+    suma = 0
+    for linea in p["lineas"]:
+        suma = suma + linea["cantidad"] * linea["precio"]
+
+    descuento = calcular_descuento(suma)
+    iva = (suma - descuento) * 0.21
+    total = suma - descuento + iva
+
+    print("Subtotal: " + str(round(suma, 2)))
+    print("Descuento: " + str(round(descuento, 2)))
+    print("IVA: " + str(round(iva, 2)))
+    print("TOTAL: " + str(round(total, 2)))
+
+
+def cambiar_estado_pedido():
+    # Función sin usar, pensada para detectar código muerto o incompleto
+    x = input("Nuevo estado: ")
+    return x

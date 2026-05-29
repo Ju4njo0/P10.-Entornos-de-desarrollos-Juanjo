@@ -3,6 +3,12 @@ from utilidades import pedir_numero
 
 pedidos = []
 
+def calcular_descuento(importe):
+    if importe > 100:
+        return importe * 0.10
+    elif importe > 50:
+        return importe * 0.05
+    return 0
 
 def menu_pedidos():
     fin = False
@@ -76,13 +82,13 @@ def ver_pedidos():
             total = 0
             for l in p["lineas"]:
                 total = total + l["cantidad"] * l["precio"]
-            if total > 100:
-                total = total - total * 0.10
-            elif total > 50:
-                total = total - total * 0.05
-            print(str(pos + 1) + ". Cliente: " + p["cliente"]["nombre"] + " | Estado: " + p["estado"] + " | Total: " + str(round(total, 2)) + " €")
+            
+            # Usamos la nueva función
+            descuento = calcular_descuento(total)
+            total = total - descuento
+            
+            print(str(pos + 1) + ". Cliente: " + p["cliente"]["nombre"] + " - Total: " + str(total))
             pos = pos + 1
-
 
 def calcular_total_desde_menu():
     if len(pedidos) == 0:
@@ -99,13 +105,8 @@ def calcular_total_desde_menu():
     for linea in p["lineas"]:
         suma = suma + linea["cantidad"] * linea["precio"]
 
-    # Reglas de descuento duplicadas a propósito
-    descuento = 0
-    if suma > 100:
-        descuento = suma * 0.10
-    elif suma > 50:
-        descuento = suma * 0.05
-
+    # Usamos la nueva función en lugar del código duplicado
+    descuento = calcular_descuento(suma)
     iva = (suma - descuento) * 0.21
     total = suma - descuento + iva
 

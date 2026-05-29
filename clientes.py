@@ -1,6 +1,5 @@
 clientes = []
 
-
 def menu_clientes():
     terminar = False
     while terminar == False:
@@ -22,8 +21,11 @@ def menu_clientes():
         else:
             print("No existe esa opción")
 
-
 def crear_cliente():
+    """
+    Pide por consola los datos de un cliente (nombre, teléfono y email)
+    y lo añade a la lista global de clientes si el nombre no está vacío.
+    """
     nombre = input("Nombre: ")
     telefono = input("Teléfono: ")
     email = input("Email: ")
@@ -36,8 +38,11 @@ def crear_cliente():
         clientes.append(cliente)
         print("Cliente añadido")
 
-
 def listar_clientes():
+    """
+    Recorre la lista de clientes y muestra por pantalla el nombre
+    y teléfono de cada uno de ellos.
+    """
     print("\nLISTADO DE CLIENTES")
     if len(clientes) == 0:
         print("No hay clientes")
@@ -45,15 +50,14 @@ def listar_clientes():
         i = 0
         while i < len(clientes):
             cliente = clientes[i]
-            print(str(i + 1) + ". " + cliente["nombre"] + " - " + cliente["telefono"] + " - " + cliente["email"])
+            print(str(i + 1) + ". " + cliente["nombre"] + " - " + cliente["telefono"])
             i = i + 1
-
 
 def buscar_cliente():
     texto = input("Texto a buscar: ")
     encontrado = False
     for cliente in clientes:
-        if texto.lower() in c["nombre"].lower() or texto in c["telefono"] or texto.lower() in c["email"].lower():
+        if texto.lower() in cliente["nombre"].lower() or texto in cliente["telefono"]:
             print(cliente["nombre"] + " - " + cliente["telefono"] + " - " + cliente["email"])
             encontrado = True
     if encontrado == False:

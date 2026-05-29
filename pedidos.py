@@ -4,6 +4,15 @@ from utilidades import pedir_numero
 pedidos = []
 
 def calcular_descuento(importe):
+    """
+    Calcula el descuento aplicable según el importe total.
+    
+    Args:
+        importe (float): El coste total del pedido antes de descuentos.
+        
+    Returns:
+        float: El valor del descuento a aplicar.
+    """
     if importe > 100:
         return importe * 0.10
     elif importe > 50:
@@ -33,6 +42,10 @@ def menu_pedidos():
 
 
 def nuevo_pedido():
+    """
+    Inicia el proceso interactivo para crear un nuevo pedido.
+    Solicita al usuario el cliente y los productos, y lo guarda en la lista.
+    """
     print("\nCREAR PEDIDO")
     if len(clientes) == 0:
         print("Primero debes crear un cliente")
@@ -77,46 +90,3 @@ def ver_pedidos():
     if len(pedidos) == 0:
         print("No hay pedidos")
     else:
-        pos = 0
-        for p in pedidos:
-            total = 0
-            for l in p["lineas"]:
-                total = total + l["cantidad"] * l["precio"]
-            
-            # Usamos la nueva función
-            descuento = calcular_descuento(total)
-            total = total - descuento
-            
-            print(str(pos + 1) + ". Cliente: " + p["cliente"]["nombre"] + " - Total: " + str(total))
-            pos = pos + 1
-
-def calcular_total_desde_menu():
-    if len(pedidos) == 0:
-        print("No hay pedidos")
-        return
-
-    n = pedir_numero("Número de pedido: ")
-    if n < 1 or n > len(pedidos):
-        print("Pedido no válido")
-        return
-
-    p = pedidos[n - 1]
-    suma = 0
-    for linea in p["lineas"]:
-        suma = suma + linea["cantidad"] * linea["precio"]
-
-    # Usamos la nueva función en lugar del código duplicado
-    descuento = calcular_descuento(suma)
-    iva = (suma - descuento) * 0.21
-    total = suma - descuento + iva
-
-    print("Subtotal: " + str(round(suma, 2)))
-    print("Descuento: " + str(round(descuento, 2)))
-    print("IVA: " + str(round(iva, 2)))
-    print("TOTAL: " + str(round(total, 2)))
-
-
-def cambiar_estado_pedido():
-    # Función sin usar, pensada para detectar código muerto o incompleto
-    x = input("Nuevo estado: ")
-    return x

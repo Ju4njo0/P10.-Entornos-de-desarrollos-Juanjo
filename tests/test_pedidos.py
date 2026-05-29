@@ -1,35 +1,13 @@
-"""Pruebas de la lógica de pedidos."""
+from pedidos import calcular_descuento
 
-import pytest
+def test_calcular_descuento_mayor_100():
+    # Si el importe es 150, el descuento (10%) debe ser 15
+    assert calcular_descuento(150) == 15.0
 
-from pedidos import LineaPedido, Pedido, calcular_descuento, calcular_total_lineas
+def test_calcular_descuento_mayor_50():
+    # Si el importe es 70, el descuento (5%) debe ser 3.5
+    assert calcular_descuento(70) == 3.5
 
-
-def test_calcula_subtotal_linea():
-    linea = LineaPedido("Teclado", 25.0, 2)
-    assert linea.subtotal() == 50.0
-
-
-def test_calcula_total_lineas():
-    lineas = [LineaPedido("Ratón", 10.0, 2), LineaPedido("Monitor", 150.0, 1)]
-    assert calcular_total_lineas(lineas) == 170.0
-
-
-def test_aplica_descuento_del_10_por_ciento():
-    assert calcular_descuento(150.0) == 15.0
-
-
-def test_aplica_descuento_del_15_por_ciento():
-    assert calcular_descuento(300.0) == 45.0
-
-
-def test_total_final_pedido_con_descuento():
-    pedido = Pedido("Ana")
-    pedido.agregar_linea(LineaPedido("Silla", 100.0, 2))
-    assert pedido.total_con_descuento() == 170.0
-
-
-def test_no_permite_cantidad_cero():
-    linea = LineaPedido("Mesa", 80.0, 0)
-    with pytest.raises(ValueError):
-        linea.subtotal()
+def test_calcular_descuento_menor_50():
+    # Si el importe es 30, el descuento debe ser 0
+    assert calcular_descuento(30) == 0

@@ -1,5 +1,6 @@
 from pedidos import calcular_descuento
 
+
 def test_calcular_descuento_mayor_100():
     # Si el importe es 150, el descuento (10%) debe ser 15
     assert calcular_descuento(150) == 15.0

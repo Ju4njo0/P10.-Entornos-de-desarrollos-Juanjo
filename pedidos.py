@@ -6,10 +6,10 @@ pedidos = []
 def calcular_descuento(importe):
     """
     Calcula el descuento aplicable según el importe total.
-    
+
     Args:
         importe (float): El coste total del pedido antes de descuentos.
-        
+
     Returns:
         float: El valor del descuento a aplicar.
     """
@@ -21,7 +21,7 @@ def calcular_descuento(importe):
 
 def menu_pedidos():
     fin = False
-    while fin == False:
+    while not fin:
         print("\n--- PEDIDOS ---")
         print("1. Crear pedido")
         print("2. Listar pedidos")
@@ -93,12 +93,12 @@ def ver_pedidos():
         pos = 0
         for p in pedidos:
             total = 0
-            for l in p["lineas"]:
-                total = total + l["cantidad"] * l["precio"]
-            
+            for linea in p["lineas"]:
+                total = total + linea["cantidad"] * linea["precio"]
+
             descuento = calcular_descuento(total)
             total = total - descuento
-            
+
             print(str(pos + 1) + ". Cliente: " + p["cliente"]["nombre"] + " - Total: " + str(total))
             pos = pos + 1
 

@@ -2,7 +2,7 @@ clientes = []
 
 def menu_clientes():
     terminar = False
-    while terminar == False:
+    while not terminar:
         print("\n--- CLIENTES ---")
         print("1. Añadir cliente")
         print("2. Listar clientes")
@@ -60,5 +60,5 @@ def buscar_cliente():
         if texto.lower() in cliente["nombre"].lower() or texto in cliente["telefono"]:
             print(cliente["nombre"] + " - " + cliente["telefono"] + " - " + cliente["email"])
             encontrado = True
-    if encontrado == False:
+    if not encontrado:
         print("No se encontraron clientes")
